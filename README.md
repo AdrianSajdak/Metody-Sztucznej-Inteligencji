@@ -25,6 +25,7 @@ python -m venv .venv
 pip install -r requirements.txt
 pip install -e .
 python -m sentinelxai.download  # pobiera Wednesday-workingHours.pcap_ISCX.csv (~225 MB) do data/raw/
+python -m sentinelxai.data      # czyszczenie + podział 70/30 -> data/processed/train.parquet, test.parquet
 ```
 
 Zbiór pochodzi z Kaggle ([chethuhn/network-intrusion-dataset](https://www.kaggle.com/datasets/chethuhn/network-intrusion-dataset),
@@ -35,3 +36,4 @@ licencja CC0) – jest publiczny, więc logowanie do Kaggle nie jest potrzebne.
 | Nr | Etap | Notebook / moduł |
 |---|---|---|
 | 2 | Pobranie danych i analiza eksploracyjna (EDA) | `notebooks/01_eda.ipynb`, `sentinelxai/eda.py` |
+| 3 | Przygotowanie danych: czyszczenie, podział train/test | `notebooks/02_preprocessing.ipynb`, `sentinelxai/data.py` |

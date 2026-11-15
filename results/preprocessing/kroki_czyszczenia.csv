@@ -1,0 +1,11 @@
+krok,wiersze,kolumny,pamiec_MB
+dane surowe,692703,79,442.6
+wybór BENIGN + DoS Hulk,671104,79,434.1
+usunięcie zdublowanej kolumny,671104,78,428.7
+usunięcie NaN / Inf,669807,78,427.9
+usunięcie wartości ujemnych,669066,78,427.4
+konwersja cech do float32,669066,78,221.3
+usunięcie duplikatów,588818,78,194.7
+usunięcie sprzecznych etykiet,588726,78,194.7
+usunięcie kolumn stałych,588726,68,171.1
+etykieta binarna 0/1,588726,68,158.4
