@@ -1,0 +1,37 @@
+# SentinelXAI – wyjaśnialna detekcja ataku DoS Hulk
+
+Projekt z przedmiotu **Metody Sztucznej Inteligencji w Cyberbezpieczeństwie** (Politechnika Krakowska, WIiT, 2026/2027).
+Zespół **Cyber Sentinels**: Jan Wojnicki (kierownik), Adrian Sajdak, Wiktor Zmiendak.
+
+Temat alternatywny nr 3 – *Wyjaśnialność modeli (XAI)*, scenariusz 1: wykrywanie ataku DoS Hulk w ruchu
+sieciowym (zbiór CIC-IDS2017) lasem losowym i analiza ważności cech.
+
+## Struktura
+
+| Ścieżka | Zawartość |
+|---|---|
+| `sentinelxai/` | kod aplikacji (pobieranie danych, EDA, przygotowanie danych, …) |
+| `notebooks/` | notebooki z kolejnymi etapami (wyniki zapisane w plikach) |
+| `results/` | wykresy i tabele używane w sprawozdaniu |
+| `Dokumentacja/` | sprawozdanie i prezentacja zespołu |
+| `Projekt_Instrukcje/` | wymagania i materiały od prowadzącego |
+| `data/` | dane (pobierane skryptem, nie ma ich w repozytorium) |
+
+## Uruchomienie
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e .
+python -m sentinelxai.download  # pobiera Wednesday-workingHours.pcap_ISCX.csv (~225 MB) do data/raw/
+```
+
+Zbiór pochodzi z Kaggle ([chethuhn/network-intrusion-dataset](https://www.kaggle.com/datasets/chethuhn/network-intrusion-dataset),
+licencja CC0) – jest publiczny, więc logowanie do Kaggle nie jest potrzebne.
+
+## Etapy
+
+| Nr | Etap | Notebook / moduł |
+|---|---|---|
+| 2 | Pobranie danych i analiza eksploracyjna (EDA) | `notebooks/01_eda.ipynb`, `sentinelxai/eda.py` |

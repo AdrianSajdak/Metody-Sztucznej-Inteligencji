@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinelxai"
+version = "0.1.0"
+description = "SentinelXAI - wyjasnialna detekcja ataku DoS Hulk (CIC-IDS2017), projekt MSIwC, zespol Cyber Sentinels"
+requires-python = ">=3.10"
+
+[tool.setuptools]
+packages = ["sentinelxai"]

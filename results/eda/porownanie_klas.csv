@@ -1,0 +1,17 @@
+,,BENIGN,DoS Hulk
+Flow Duration,median,31047.0,84929190.0
+Flow Duration,mean,12095385.2,57081731.9
+Total Fwd Packets,median,2.0,6.0
+Total Fwd Packets,mean,11.9,5.3
+Total Length of Fwd Packets,median,70.0,334.0
+Total Length of Fwd Packets,mean,699.1,281.3
+Fwd Packet Length Max,median,41.0,325.0
+Fwd Packet Length Max,mean,233.8,232.8
+Bwd Packet Length Max,median,90.0,4344.0
+Bwd Packet Length Max,mean,412.3,4004.8
+Flow Packets/s,median,101.0,0.2
+Flow Packets/s,mean,60813.3,182511.9
+Init_Win_bytes_forward,median,60.0,251.0
+Init_Win_bytes_forward,mean,6251.9,2020.9
+Init_Win_bytes_backward,median,-1.0,235.0
+Init_Win_bytes_backward,mean,2185.1,197.7

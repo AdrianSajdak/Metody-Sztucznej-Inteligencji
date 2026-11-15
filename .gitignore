@@ -1,0 +1,12 @@
+# dane (pobierane skryptem, za duze do repo)
+data/
+
+# srodowisko Pythona
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.ipynb_checkpoints/
+
+# pliki blokady Worda
+~$*

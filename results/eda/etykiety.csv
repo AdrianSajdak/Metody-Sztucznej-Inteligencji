@@ -1,0 +1,7 @@
+Label,liczba,udzial_%
+BENIGN,440031,63.52
+DoS Hulk,231073,33.36
+DoS GoldenEye,10293,1.49
+DoS slowloris,5796,0.84
+DoS Slowhttptest,5499,0.79
+Heartbleed,11,0.0

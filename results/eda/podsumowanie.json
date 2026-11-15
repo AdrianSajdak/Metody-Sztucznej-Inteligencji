@@ -1,0 +1,29 @@
+{
+  "wiersze": 692703,
+  "kolumny": 79,
+  "pamiec_MB": 442.6,
+  "duplikaty_wierszy": 81909,
+  "wiersze_ze_sprzeczna_etykieta": 1091,
+  "kolumny_stale": [
+    "Bwd PSH Flags",
+    "Fwd URG Flags",
+    "Bwd URG Flags",
+    "CWE Flag Count",
+    "Fwd Avg Bytes/Bulk",
+    "Fwd Avg Packets/Bulk",
+    "Fwd Avg Bulk Rate",
+    "Bwd Avg Bytes/Bulk",
+    "Bwd Avg Packets/Bulk",
+    "Bwd Avg Bulk Rate"
+  ],
+  "kolumny_z_nan": {
+    "Flow Bytes/s": 1008
+  },
+  "kolumny_z_inf": {
+    "Flow Bytes/s": 289,
+    "Flow Packets/s": 1297
+  },
+  "wiersze_z_nan_lub_inf": 1297,
+  "wiersze_z_ujemnymi_wartosciami": 750,
+  "pary_korelacja_095": 86
+}

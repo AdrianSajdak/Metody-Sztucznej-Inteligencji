@@ -1,0 +1,7 @@
+Label,wszystkie,duplikaty,duplikaty_%
+BENIGN,440031,22996,5.2
+DoS Hulk,231073,58224,25.2
+DoS GoldenEye,10293,7,0.1
+DoS slowloris,5796,411,7.1
+DoS Slowhttptest,5499,271,4.9
+Heartbleed,11,0,0.0
