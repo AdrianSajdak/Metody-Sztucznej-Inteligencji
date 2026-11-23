@@ -1,5 +1,7 @@
 # dane (pobierane skryptem, za duze do repo)
 data/
+# wytrenowane modele (odtwarzane: python -m sentinelxai.model)
+models/
 
 # srodowisko Pythona
 .venv/

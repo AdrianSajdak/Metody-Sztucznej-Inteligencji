@@ -6,6 +6,7 @@ DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 PROCESSED_DIR = DATA_DIR / "processed"
 RESULTS_DIR = ROOT / "results"
+MODELS_DIR = ROOT / "models"
 
 KAGGLE_DATASET = "chethuhn/network-intrusion-dataset"
 WEDNESDAY_FILE = "Wednesday-workingHours.pcap_ISCX.csv"

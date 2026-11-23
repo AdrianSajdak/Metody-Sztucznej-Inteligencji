@@ -1,0 +1,31 @@
+{
+  "parametry": {
+    "n_estimators": 100,
+    "criterion": "gini",
+    "max_depth": null,
+    "min_samples_split": 2,
+    "min_samples_leaf": 1,
+    "max_features": "sqrt",
+    "bootstrap": true,
+    "class_weight": null,
+    "oob_score": true,
+    "random_state": 42
+  },
+  "wiersze_uczace": 412108,
+  "czas_uczenia_s": 23.381345000001602,
+  "oob_accuracy": 0.9995001310336126,
+  "rozmiar_pliku_MB": 1.673578,
+  "drzewa": 100,
+  "cechy": 67,
+  "glebokosc_srednia": 28.92,
+  "glebokosc_min": 24,
+  "glebokosc_max": 42,
+  "liscie_srednio": 387.8,
+  "liscie_max": 599,
+  "test_accuracy": 0.9995074114756141,
+  "test_precision": 0.99930472401406,
+  "test_recall": 0.9990153109493561,
+  "test_f1": 0.9991599965241236,
+  "test_czas_predykcji_s": 0.19256850006058812,
+  "test_przeplywy_na_sekunde": 917169.7341176278
+}
