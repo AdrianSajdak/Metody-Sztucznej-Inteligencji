@@ -1,0 +1,7 @@
+k,precision,recall,F1,bledy,czas_uczenia_s,cechy
+1,0.9991701951105343,0.9066862317301566,0.9506842659324641,4872,7.055931700044312,Bwd Packet Length Std
+2,0.9998935581385447,0.9068600003861526,0.9511071511739752,4829,8.64267440000549,"Bwd Packet Length Std, Avg Bwd Segment Size"
+3,0.9999148446980181,0.9068600003861526,0.9511167810785088,4828,8.202582700061612,"Bwd Packet Length Std, Avg Bwd Segment Size, Max Packet Length"
+5,0.9954113405440839,0.9381962813507617,0.965957319921677,3425,11.347766900085844,"Bwd Packet Length Std, Avg Bwd Segment Size, Max Packet Length, Packet Length Variance, Bwd Packet Length Max"
+10,0.9962986803990989,0.956268221574344,0.9758731096990296,2449,12.591773099964485,"Bwd Packet Length Std, Avg Bwd Segment Size, Max Packet Length, Packet Length Variance, Bwd Packet Length Max, Bwd Packet Length Mean, Packet Length Std, Subflow Bwd Bytes, Average Packet Size, Idle Mean"
+20,0.9973168613068236,0.9975479311876122,0.9974323828645341,266,14.891431700089015,"Bwd Packet Length Std, Avg Bwd Segment Size, Max Packet Length, Packet Length Variance, Bwd Packet Length Max, Bwd Packet Length Mean, Packet Length Std, Subflow Bwd Bytes, Average Packet Size, Idle Mean, Flow IAT Max, Total Length of Bwd Packets, Packet Length Mean, Idle Max, Fwd Packets/s, Destination Port, Fwd IAT Max, Flow IAT Std, FIN Flag Count, Fwd IAT Total"

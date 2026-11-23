@@ -1,0 +1,7 @@
+k,precision,recall,F1,bledy,czas_uczenia_s,cechy
+1,0.9991701951105343,0.9066862317301566,0.9506842659324641,4872,8.143213299917988,Bwd Packet Length Std
+2,0.9998935581385447,0.9068600003861526,0.9511071511739752,4829,8.00757620006334,"Bwd Packet Length Std, Avg Bwd Segment Size"
+3,0.9998094471851114,0.9117448303824841,0.953748586201325,4580,8.07972569996491,"Bwd Packet Length Std, Avg Bwd Segment Size, Idle Mean"
+5,0.9872383967873967,0.9872955804838491,0.9872669878075857,1319,10.104458699934185,"Bwd Packet Length Std, Avg Bwd Segment Size, Idle Mean, Flow IAT Max, Destination Port"
+10,0.9994784725039114,0.9990539262062441,0.9992661542620987,76,11.210534600075334,"Bwd Packet Length Std, Avg Bwd Segment Size, Idle Mean, Flow IAT Max, Destination Port, Fwd IAT Max, FIN Flag Count, Init_Win_bytes_forward, Fwd IAT Std, Subflow Fwd Packets"
+20,0.9996910958375164,0.999749000830228,0.9997200474953905,29,14.511096100090072,"Bwd Packet Length Std, Avg Bwd Segment Size, Idle Mean, Flow IAT Max, Destination Port, Fwd IAT Max, FIN Flag Count, Init_Win_bytes_forward, Fwd IAT Std, Subflow Fwd Packets, Fwd Packet Length Std, Bwd Header Length, Total Length of Fwd Packets, Init_Win_bytes_backward, Avg Fwd Segment Size, Fwd IAT Min, Flow Bytes/s, Flow IAT Min, Active Mean, Bwd Packets/s"

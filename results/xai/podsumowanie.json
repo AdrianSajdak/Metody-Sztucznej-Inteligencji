@@ -1,0 +1,36 @@
+{
+  "F1_pelny_model": 0.9991599965241236,
+  "liczba_grup": 33,
+  "grupy_wielocechowe": 13,
+  "grupa_rozmiaru_odpowiedzi": [
+    "Total Length of Bwd Packets",
+    "Bwd Packet Length Max",
+    "Bwd Packet Length Mean",
+    "Max Packet Length",
+    "Packet Length Mean",
+    "Packet Length Std",
+    "Packet Length Variance",
+    "Average Packet Size",
+    "Avg Bwd Segment Size",
+    "Subflow Bwd Bytes"
+  ],
+  "cechy_rozmiaru_odpowiedzi": [
+    "Total Length of Bwd Packets",
+    "Bwd Packet Length Max",
+    "Bwd Packet Length Mean",
+    "Max Packet Length",
+    "Packet Length Mean",
+    "Packet Length Std",
+    "Packet Length Variance",
+    "Average Packet Size",
+    "Avg Bwd Segment Size",
+    "Subflow Bwd Bytes",
+    "Bwd Packet Length Min",
+    "Bwd Packet Length Std"
+  ],
+  "wspolne_top10": [
+    "Average Packet Size",
+    "Max Packet Length"
+  ],
+  "pozycja_MDI_Destination_Port": 16
+}
