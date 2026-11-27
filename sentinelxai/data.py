@@ -114,13 +114,27 @@ def split_summary(y_train: pd.Series, y_test: pd.Series) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def class_balance_summary(raw: pd.DataFrame, cleaned: pd.DataFrame) -> pd.DataFrame:
+    raw_stripped = raw.rename(columns=str.strip)
+    before = raw_stripped[raw_stripped[LABEL_COL].isin([BENIGN, ATTACK])][LABEL_COL].value_counts()
+    after = cleaned[TARGET].map({0: BENIGN, 1: ATTACK}).value_counts()
+    balance = pd.DataFrame({"przed": before, "po": after})
+    balance["usunięto_%"] = (100 * (1 - balance["po"] / balance["przed"])).round(1)
+    balance["udział_po_%"] = (100 * balance["po"] / balance["po"].sum()).round(1)
+    return balance
+
+
 def run() -> None:
-    df, steps = clean(load_raw())
+    raw = load_raw()
+    df, steps = clean(raw)
     X_train, X_test, y_train, y_test = split(df)
     save_processed(X_train, X_test, y_train, y_test)
     PREP_DIR.mkdir(parents=True, exist_ok=True)
     steps.to_csv(PREP_DIR / "kroki_czyszczenia.csv", index=False)
     split_summary(y_train, y_test).to_csv(PREP_DIR / "podzial.csv", index=False)
+    class_balance_summary(raw, df).to_csv(PREP_DIR / "klasy_przed_po.csv")
+    removed = sorted(set(raw.columns.str.strip()) - set(df.columns) - {LABEL_COL})
+    pd.Series(removed, name="usunieta_kolumna").to_csv(PREP_DIR / "usuniete_kolumny.csv", index=False)
     print(steps.to_string(index=False))
     print(f"\ntrain: {len(X_train)}, test: {len(X_test)}, cechy: {X_train.shape[1]}, "
           f"wspolne wiersze train/test: {overlap(X_train, X_test)}")

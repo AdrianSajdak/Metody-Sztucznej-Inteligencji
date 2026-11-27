@@ -1,0 +1,10 @@
+atak,model,przeplywy,wykryte,wykrywalnosc_%
+DoS GoldenEye,RF bazowy (67 cech),10277,5060,49.24
+DoS GoldenEye,RF finalny (top 20),10277,5082,49.45
+DoS GoldenEye,RF bez portu i rozm. odp. (54 cechy),10277,108,1.05
+DoS slowloris,RF bazowy (67 cech),5374,1,0.02
+DoS slowloris,RF finalny (top 20),5374,1,0.02
+DoS slowloris,RF bez portu i rozm. odp. (54 cechy),5374,1,0.02
+DoS Slowhttptest,RF bazowy (67 cech),5228,0,0.0
+DoS Slowhttptest,RF finalny (top 20),5228,0,0.0
+DoS Slowhttptest,RF bez portu i rozm. odp. (54 cechy),5228,3,0.06

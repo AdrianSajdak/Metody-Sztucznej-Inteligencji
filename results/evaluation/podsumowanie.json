@@ -1,0 +1,61 @@
+{
+  "gridsearch_probka_uczaca": 50000,
+  "gridsearch_liczba_konfiguracji": 27,
+  "gridsearch_najlepsze_parametry": {
+    "n_estimators": 100,
+    "max_depth": null,
+    "min_samples_split": 5
+  },
+  "gridsearch_najlepsze_cv_f1": 0.9985331971458127,
+  "najlepsza_konfiguracja": "RF – top 20 cech (po 1 z grupy)",
+  "najlepsza_cv_f1": 0.9996524949331796,
+  "najlepsza_cv_f1_std": 7.782979230218538e-05,
+  "najlepsza_test_accuracy": 0.9998358038252046,
+  "najlepsza_test_precision": 0.9996910958375164,
+  "najlepsza_test_recall": 0.999749000830228,
+  "najlepsza_test_f1": 0.9997200474953905,
+  "najlepsza_test_roc_auc": 0.999990019584076,
+  "najlepsza_test_bledy": 29,
+  "najlepsza_test_FP": 16,
+  "najlepsza_test_FN": 13,
+  "najlepsza_rozmiar_MB": 1.3,
+  "top10_cechy": [
+    "Bwd Packet Length Std",
+    "Avg Bwd Segment Size",
+    "Idle Mean",
+    "Flow IAT Max",
+    "Destination Port",
+    "Fwd IAT Max",
+    "FIN Flag Count",
+    "Init_Win_bytes_forward",
+    "Fwd IAT Std",
+    "Subflow Fwd Packets"
+  ],
+  "top20_cechy": [
+    "Bwd Packet Length Std",
+    "Avg Bwd Segment Size",
+    "Idle Mean",
+    "Flow IAT Max",
+    "Destination Port",
+    "Fwd IAT Max",
+    "FIN Flag Count",
+    "Init_Win_bytes_forward",
+    "Fwd IAT Std",
+    "Subflow Fwd Packets",
+    "Fwd Packet Length Std",
+    "Bwd Header Length",
+    "Total Length of Fwd Packets",
+    "Init_Win_bytes_backward",
+    "Avg Fwd Segment Size",
+    "Fwd IAT Min",
+    "Flow Bytes/s",
+    "Flow IAT Min",
+    "Active Mean",
+    "Bwd Packets/s"
+  ],
+  "inne_dos_liczba_przeplywow": {
+    "DoS GoldenEye": 10277,
+    "DoS slowloris": 5374,
+    "DoS Slowhttptest": 5228
+  }
+}

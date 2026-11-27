@@ -1,0 +1,7 @@
+konfiguracja,TN,FP,FN,TP
+RF – bazowy (67 cech),124789,36,51,51742
+"RF – płytki, max_depth=10 (67 cech)",124754,71,44,51749
+RF – po strojeniu (67 cech),124793,32,35,51758
+RF – top 10 cech (po 1 z grupy),124798,27,49,51744
+RF – top 20 cech (po 1 z grupy),124809,16,13,51780
+RF – top 20 cech + strojenie,124807,18,13,51780
