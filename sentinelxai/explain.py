@@ -188,9 +188,12 @@ def plot_top_k(topk_df: pd.DataFrame, full_f1: float, n_features: int, topk_grou
         for k, f1 in zip(df["k"], df["F1"]):
             if color == BLUE and k in other.index and abs(other[k] - f1) < 5e-4:
                 continue  # ta sama wartosc co na drugiej krzywej - jedna etykieta wystarczy
-            ax.annotate(f"{f1:.4f}".replace(".", ","), (k, f1), textcoords="offset points", xytext=(0, dy),
-                        ha="center", fontsize=8.5, color=color)
+            offset_y = dy - 3 if (color == BLUE and k == 20) else dy
+            va = "top" if offset_y < 0 else "bottom"
+            ax.annotate(f"{f1:.4f}".replace(".", ","), (k, f1), textcoords="offset points",
+                        xytext=(0, offset_y), ha="center", va=va, fontsize=8.5, color=color)
     ax.axhline(full_f1, color=RED, linestyle="--", label=f"wszystkie {n_features} cech")
+    ax.set_ylim(bottom=min(topk_df["F1"].min(), 0.949) - 0.004, top=1.0045)
     ax.set_xscale("log")
     ax.set_xticks(topk_df["k"], [str(k) for k in topk_df["k"]])
     ax.set_xlabel("liczba cech k (skala logarytmiczna)")
@@ -214,13 +217,17 @@ def run() -> dict:
     groups = correlated_groups(X_train)
     groups_df = group_permutation(model, X_test, y_test, groups, mdi_s)
     size_group = next(g for g in groups if "Bwd Packet Length Max" in g)
+    all_size = response_size_features(groups)
+    strict = ["Destination Port", *all_size]
     variants = {
         "wszystkie cechy": [],
         "bez Destination Port": ["Destination Port"],
         "bez grupy Bwd Packet Length Max": size_group,
-        "bez portu i wszystkich cech rozmiaru odpowiedzi": ["Destination Port", *response_size_features(groups)],
+        "bez portu i wszystkich cech rozmiaru odpowiedzi": strict,
     }
     without = without_features(X_train, y_train, X_test, y_test, variants)
+    m_strict, _ = rf.train(X_train, y_train, drop_features=strict)
+    mdi_strict = mdi(m_strict)
     topk = top_k(X_train, y_train, X_test, y_test, list(mdi_s.index))
     topk_groups = top_k(X_train, y_train, X_test, y_test, one_per_group(mdi_s, groups))
 
@@ -231,11 +238,21 @@ def run() -> dict:
     without.to_csv(XAI_DIR / "bez_cech.csv", index=False)
     topk.to_csv(XAI_DIR / "top_k.csv", index=False)
     topk_groups.to_csv(XAI_DIR / "top_k_po_jednej_z_grupy.csv", index=False)
+    mdi_strict.to_csv(XAI_DIR / "mdi_bez_skrotow.csv")
     save_fig(plot_mdi_vs_permutation(mdi_s, perm), "waznosc_mdi_permutacyjna.png")
     save_fig(plot_groups(groups_df), "waznosc_grup.png")
     save_fig(plot_top_k(topk, full_f1, model.n_features_in_, topk_groups), "top_k.png")
-    summary = {"F1_pelny_model": full_f1, "liczba_grup": len(groups),
-               "grupy_wielocechowe": sum(len(g) > 1 for g in groups), "grupa_rozmiaru_odpowiedzi": size_group}
+    common = sorted(set(mdi_s.index[:10]) & set(perm.index[:10]))
+    port_pos = int(list(mdi_s.index).index("Destination Port") + 1)
+    summary = {
+        "F1_pelny_model": full_f1,
+        "liczba_grup": len(groups),
+        "grupy_wielocechowe": sum(len(g) > 1 for g in groups),
+        "grupa_rozmiaru_odpowiedzi": size_group,
+        "cechy_rozmiaru_odpowiedzi": all_size,
+        "wspolne_top10": common,
+        "pozycja_MDI_Destination_Port": port_pos,
+    }
     with open(XAI_DIR / "podsumowanie.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)
     return summary
