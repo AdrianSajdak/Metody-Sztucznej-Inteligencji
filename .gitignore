@@ -12,3 +12,6 @@ __pycache__/
 
 # pliki blokady Worda
 ~$*
+
+# materialy do przygotowania obrony (scenariusze) - tylko lokalnie
+obrona/
