@@ -12,7 +12,7 @@
     "random_state": 42
   },
   "wiersze_uczace": 412108,
-  "czas_uczenia_s": 23.381345000001602,
+  "czas_uczenia_s": 27.143119600001228,
   "oob_accuracy": 0.9995001310336126,
   "rozmiar_pliku_MB": 1.673578,
   "drzewa": 100,
@@ -26,6 +26,6 @@
   "test_precision": 0.99930472401406,
   "test_recall": 0.9990153109493561,
   "test_f1": 0.9991599965241236,
-  "test_czas_predykcji_s": 0.19256850006058812,
-  "test_przeplywy_na_sekunde": 917169.7341176278
+  "test_czas_predykcji_s": 0.2648607000010088,
+  "test_przeplywy_na_sekunde": 666833.5468392528
 }

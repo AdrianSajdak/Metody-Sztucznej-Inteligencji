@@ -17,7 +17,7 @@ KEY_FEATURES = [
     "Bwd Packet Length Max", "Flow Packets/s", "Init_Win_bytes_forward", "Init_Win_bytes_backward",
 ]
 
-plt.rcParams.update({"font.family": "Calibri", "font.size": 11, "axes.titleweight": "bold"})
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10.5, "axes.titleweight": "bold"})
 
 
 def save_fig(fig, name: str) -> Path:

@@ -20,7 +20,7 @@ from sentinelxai.data import load_processed
 XAI_DIR = RESULTS_DIR / "xai"
 BLUE, RED, GREEN = "#2E74B5", "#C0392B", "#548235"
 
-plt.rcParams.update({"font.family": "Calibri", "font.size": 11, "axes.titleweight": "bold"})
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10.5, "axes.titleweight": "bold"})
 
 
 # ---------- waznosc pojedynczych cech ----------
@@ -151,6 +151,7 @@ def plot_mdi_vs_permutation(mdi_s: pd.Series, perm: pd.DataFrame, top: int = 15)
     a2.barh(p.index, p["spadek_F1"], xerr=p["odch_std"], color=RED, ecolor="#555555", capsize=2)
     a2.set_title(f"Ważność permutacyjna – top {top} (zbiór testowy)")
     a2.set_xlabel("spadek F1 po wymieszaniu cechy")
+    a2.xaxis.set_major_locator(plt.MaxNLocator(5))
     for ax in (a1, a2):
         ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
@@ -188,12 +189,13 @@ def plot_top_k(topk_df: pd.DataFrame, full_f1: float, n_features: int, topk_grou
         for k, f1 in zip(df["k"], df["F1"]):
             if color == BLUE and k in other.index and abs(other[k] - f1) < 5e-4:
                 continue  # ta sama wartosc co na drugiej krzywej - jedna etykieta wystarczy
+            offset_x = -14 if (color == GREEN and k == 3) else 0
             offset_y = dy - 3 if (color == BLUE and k == 20) else dy
             va = "top" if offset_y < 0 else "bottom"
             ax.annotate(f"{f1:.4f}".replace(".", ","), (k, f1), textcoords="offset points",
-                        xytext=(0, offset_y), ha="center", va=va, fontsize=8.5, color=color)
+                        xytext=(offset_x, offset_y), ha="center", va=va, fontsize=8.5, color=color)
     ax.axhline(full_f1, color=RED, linestyle="--", label=f"wszystkie {n_features} cech")
-    ax.set_ylim(bottom=min(topk_df["F1"].min(), 0.949) - 0.004, top=1.0045)
+    ax.set_ylim(bottom=min(topk_df["F1"].min(), 0.949) - 0.004, top=1.0055)
     ax.set_xscale("log")
     ax.set_xticks(topk_df["k"], [str(k) for k in topk_df["k"]])
     ax.set_xlabel("liczba cech k (skala logarytmiczna)")

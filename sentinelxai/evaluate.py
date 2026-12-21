@@ -35,7 +35,7 @@ PARAM_GRID = {
 
 OTHER_DOS_LABELS = ("DoS GoldenEye", "DoS slowloris", "DoS Slowhttptest")
 
-plt.rcParams.update({"font.family": "Calibri", "font.size": 11, "axes.titleweight": "bold"})
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10.5, "axes.titleweight": "bold"})
 
 
 # ---------- metryki i macierz pomylek ----------
@@ -233,7 +233,7 @@ def plot_grid_search(grid_df: pd.DataFrame):
             piv, annot=annot, fmt="", cmap="Blues", vmin=vmin, vmax=vmax,
             yticklabels=(depth_order if idx == 0 else False),
             cbar=(ax is axes[-1]), ax=ax, linewidths=0.8, linecolor="white",
-            annot_kws={"fontsize": 9.5},
+            annot_kws={"fontsize": 9},
             cbar_kws={"label": "średnie F1 (5-krotna CV)"} if ax is axes[-1] else None,
         )
         ax.set_title(f"n_estimators = {n_est}")
@@ -268,10 +268,14 @@ def plot_confusion_matrices(cms: dict[str, np.ndarray]):
         sns.heatmap(
             pct, annot=annot, fmt="", cmap="Blues", vmin=0, vmax=100,
             xticklabels=labels, yticklabels=labels, cbar=False, ax=ax,
-            linewidths=1.2, linecolor="white", annot_kws={"fontsize": 10.5, "fontweight": "bold"},
+            linewidths=1.2, linecolor="#CBD5E1", annot_kws={"fontsize": 10.5, "fontweight": "bold"},
         )
+        for spine in ax.spines.values():
+            spine.set_visible(True)
+            spine.set_color("#CBD5E1")
+            spine.set_linewidth(1.2)
         errors = int(cm[0, 1] + cm[1, 0])
-        ax.set_title(f"{title}\n(FP = {cm[0, 1]}, FN = {cm[1, 0]}, razem {errors} błędów)", fontsize=10.5)
+        ax.set_title(f"{title}\n(FP = {cm[0, 1]}, FN = {cm[1, 0]}, razem {errors} błędów)", fontsize=10.2, pad=10)
         ax.set_xlabel("klasa przewidziana")
         ax.set_ylabel("klasa rzeczywista")
         ax.set_yticklabels(ax.get_yticklabels(), rotation=0)
@@ -280,7 +284,7 @@ def plot_confusion_matrices(cms: dict[str, np.ndarray]):
         ax.axis("off")
 
     fig.suptitle("Macierze pomyłek wybranych konfiguracji modelu (zbiór testowy: 176 618 przepływów)",
-                 fontweight="bold", y=1.01)
+                 fontweight="bold", y=1.03 if nrows == 1 else 1.01)
     fig.tight_layout()
     return fig
 
@@ -300,8 +304,8 @@ def plot_config_comparison(df: pd.DataFrame):
     max_err = tot.max()
     for yi, t, f1v in zip(y, tot, ordered["f1"]):
         lbl = f" {t:,}".replace(",", " ") + f"  (F1 = {f1v:.4f})".replace(".", ",")
-        a1.text(t + max_err * 0.015, yi, lbl, va="center", fontsize=9.5)
-    a1.set_xlim(0, max_err * 1.48)
+        a1.text(t + max_err * 0.018, yi, lbl, va="center", fontsize=9)
+    a1.set_xlim(0, max_err * 1.58)
     a1.set_yticks(y, ordered["konfiguracja"])
     a1.set_xlabel("liczba błędnych decyzji na 176 618 przepływach (mniej = lepiej)")
     a1.set_title("Błędy na zbiorze testowym (FP vs. FN)")
@@ -315,8 +319,8 @@ def plot_config_comparison(df: pd.DataFrame):
     max_t = times.max()
     for yi, ts, feats in zip(y, times, ordered["cechy"]):
         lbl = f" {ts:.1f} s ({feats} cech)".replace(".", ",")
-        a2.text(ts + max_t * 0.02, yi, lbl, va="center", fontsize=9.5)
-    a2.set_xlim(0, max_t * 1.38)
+        a2.text(ts + max_t * 0.02, yi, lbl, va="center", fontsize=9)
+    a2.set_xlim(0, max_t * 1.48)
     a2.set_xlabel("czas uczenia na pełnym zbiorze uczącym [s]")
     a2.set_title("Czas uczenia modelu (412 108 przepływów)")
     a2.spines[["top", "right"]].set_visible(False)
@@ -349,7 +353,7 @@ def plot_generalization(gen_df: pd.DataFrame, hulk_recalls: dict[str, float]):
             fmt = f"{h:.2f}%" if h >= 99.5 else f"{h:.1f}%"
             labels.append(fmt.replace(".", ","))
         ax.bar_label(container, labels=labels, padding=3, fontsize=8.5)
-    ax.set_ylim(0, 114)
+    ax.set_ylim(0, 116)
     ax.set_xlabel("")
     ax.set_ylabel("odsetek wykrytych przepływów ataku [%]")
     ax.set_title("Generalizacja modelu nauczonego na DoS Hulk na inne warianty DoS (plik Wednesday)")
